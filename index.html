@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>超級好孩子任務表</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- PWA Helper Meta -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#4CC9F0">
+</head>
+
+<body>
+    <div class="container">
+
+        <!-- View: Onboarding -->
+        <div id="view-onboarding" class="onboarding-screen hidden">
+            <h1 style="font-size: 2.5rem; margin-bottom: 40px;">🚀<br>超級好孩子任務表</h1>
+            <div class="card">
+                <p style="margin-bottom: 30px; font-size: 1.1rem; color: #666;">歡迎來到你的專屬任務基地！<br>首先，告訴我你的名字吧！</p>
+                <div class="input-group">
+                    <input type="text" id="input-child-name" placeholder="輸入小朋友的暱稱" maxlength="10">
+                </div>
+                <!-- 
+                <div class="input-group">
+                    <input type="number" id="input-child-age" placeholder="今年幾歲？" max="15">
+                </div> 
+                -->
+                <!-- Age is optional, keeping it simple as per request -->
+                <input type="hidden" id="input-child-age" value="0">
+
+                <button id="btn-start" class="btn-primary">開始冒險！</button>
+            </div>
+        </div>
+
+        <!-- View: Dashboard -->
+        <div id="view-dashboard" class="hidden">
+            <!-- Header -->
+            <div class="header-card">
+                <div class="profile-info">
+                    <div class="child-name">Hi, <span id="display-child-name">小朋友</span></div>
+                    <div class="stars-display">
+                        <span class="stars-icon">⭐</span>
+                        <span id="display-stars">0</span>
+                    </div>
+                    <div style="font-size: 0.9rem; opacity: 0.8; margin-top: 4px;">繼續加油，收集星星換獎勵！</div>
+                </div>
+                <div class="header-bg-icon">🏆</div>
+            </div>
+
+            <!-- Tasks -->
+            <section>
+                <div class="section-header">
+                    <h2>📝 今日任務</h2>
+                    <button id="btn-add-task" class="btn-add" title="新增任務">+</button>
+                </div>
+                <div id="task-list">
+                    <!-- Tasks will be rendered here -->
+                </div>
+            </section>
+
+            <!-- Rewards -->
+            <section>
+                <div class="section-header">
+                    <h2>🎁 獎勵兌換區</h2>
+                    <button id="btn-add-reward" class="btn-add" title="新增獎勵">+</button>
+                </div>
+                <div id="reward-list" class="reward-list">
+                    <!-- Rewards will be rendered here -->
+                </div>
+            </section>
+
+            <!-- History -->
+            <section>
+                <div class="section-header">
+                    <h2>📜 兌換紀錄</h2>
+                </div>
+                <div id="history-list">
+                    <!-- History will be rendered here -->
+                </div>
+            </section>
+
+            <!-- Parent Footer -->
+            <div class="parent-controls">
+                <label class="toggle-label">
+                    <input type="checkbox" id="toggle-edit-mode"> ⚙️ 家長設定模式
+                </label>
+
+                <div id="admin-actions" class="hidden"
+                    style="margin-top: 15px; display: flex; gap: 10px; justify-content: center;">
+                    <button id="btn-edit-name" class="btn-redeem" style="background: var(--secondary);">修改暱稱</button>
+                    <button id="btn-reset-app" class="btn-delete">重設所有資料</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="js/store.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
